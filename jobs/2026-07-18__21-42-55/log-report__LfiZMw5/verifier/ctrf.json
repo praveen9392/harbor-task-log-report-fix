@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784391186.7626758,
+            "stop": 1784391186.8359933
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000719574000186185,
+                "start": 1784391186.7838922,
+                "stop": 1784391186.801343,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_exists():\n        \"\"\"The agent produced a report file.\"\"\"\n>       assert REPORT_PATH.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:9: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005223110001679743,
+                "start": 1784391186.8016057,
+                "stop": 1784391186.8310068,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_nonempty():\n        \"\"\"The report file is not empty.\"\"\"\n>       assert REPORT_PATH.stat().st_size > 0, \"report.json is empty\"\n               ^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:14: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/app/report.json')\n\n    def stat(self, *, follow_symlinks=True):\n        \"\"\"\n        Return the result of the stat() system call on this path, like\n        os.stat() does.\n        \"\"\"\n>       return os.stat(self, follow_symlinks=follow_symlinks)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/usr/local/lib/python3.11/pathlib.py:1013: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_report_contents",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006428280000818631,
+                "start": 1784391186.8312945,
+                "stop": 1784391186.83517,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_contents():\n        \"\"\"The report file contains the correct log analysis summary statistics.\"\"\"\n        try:\n>           with open(REPORT_PATH) as f:\n                 ^^^^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:20: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_report_contents():\n        \"\"\"The report file contains the correct log analysis summary statistics.\"\"\"\n        try:\n            with open(REPORT_PATH) as f:\n                data = json.load(f)\n        except Exception as e:\n>           assert False, f\"Failed to parse report.json as JSON: {e}\"\nE           AssertionError: Failed to parse report.json as JSON: [Errno 2] No such file or directory: '/app/report.json'\nE           assert False\n\n/tests/test_outputs.py:23: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

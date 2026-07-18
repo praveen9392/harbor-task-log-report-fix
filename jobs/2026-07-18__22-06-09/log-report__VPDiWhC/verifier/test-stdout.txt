@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ...                                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_criterion_1_report_exists_and_valid_json
+PASSED ../tests/test_outputs.py::test_criterion_2_stats_correct
+PASSED ../tests/test_outputs.py::test_criterion_3_top_path_correct
+============================== 3 passed in 0.02s ===============================

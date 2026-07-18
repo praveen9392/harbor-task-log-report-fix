@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "d:\\handshakeAI\\fix-task-broken\\log-report",
+        "source": "fix-task-broken"
+    },
+    "trial_name": "log-report__MsKDaEA",
+    "trials_dir": "jobs\\2026-07-18__22-06-28",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "cef6c9e3-f03b-45a1-9635-11fcbbc4f9a8"
+}

@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+________________ test_criterion_1_report_exists_and_valid_json _________________
+
+    def test_criterion_1_report_exists_and_valid_json():
+        """Verifies success criterion 1: The report file must be saved to /app/report.json and must be a valid JSON object."""
+>       assert REPORT_PATH.exists(), "report.json does not exist"
+E       AssertionError: report.json does not exist
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:9: AssertionError
+________________________ test_criterion_2_stats_correct ________________________
+
+    def test_criterion_2_stats_correct():
+        """Verifies success criterion 2: The JSON object must contain the correct total_requests and unique_ips."""
+>       with open(REPORT_PATH) as f:
+             ^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:20: FileNotFoundError
+______________________ test_criterion_3_top_path_correct _______________________
+
+    def test_criterion_3_top_path_correct():
+        """Verifies success criterion 3: The JSON object must contain the correct top_path."""
+>       with open(REPORT_PATH) as f:
+             ^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:30: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_report_exists_and_valid_json
+FAILED ../tests/test_outputs.py::test_criterion_2_stats_correct - FileNotFoun...
+FAILED ../tests/test_outputs.py::test_criterion_3_top_path_correct - FileNotF...
+============================== 3 failed in 0.05s ===============================

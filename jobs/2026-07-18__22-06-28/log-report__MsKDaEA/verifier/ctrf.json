@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784392596.0952644,
+            "stop": 1784392596.1416302
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_criterion_1_report_exists_and_valid_json",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0012084019995199924,
+                "start": 1784392596.109519,
+                "stop": 1784392596.130469,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_1_report_exists_and_valid_json():\n        \"\"\"Verifies success criterion 1: The report file must be saved to /app/report.json and must be a valid JSON object.\"\"\"\n>       assert REPORT_PATH.exists(), \"report.json does not exist\"\nE       AssertionError: report.json does not exist\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:9: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_2_stats_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.001398267000240594,
+                "start": 1784392596.131243,
+                "stop": 1784392596.1372094,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_2_stats_correct():\n        \"\"\"Verifies success criterion 2: The JSON object must contain the correct total_requests and unique_ips.\"\"\"\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:20: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_3_top_path_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006756940001650946,
+                "start": 1784392596.137555,
+                "stop": 1784392596.140804,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_3_top_path_correct():\n        \"\"\"Verifies success criterion 3: The JSON object must contain the correct top_path.\"\"\"\n>       with open(REPORT_PATH) as f:\n             ^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:30: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}
